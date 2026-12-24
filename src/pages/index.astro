@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets'
 import '../styles/globals.css'
 ---
 
@@ -9,6 +10,7 @@ import '../styles/globals.css'
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+    <Font cssVariable="--font-geist-mono" preload />
     <title>Astro</title>
   </head>
   <body>
