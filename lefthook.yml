@@ -1,0 +1,14 @@
+glob_matcher: doublestar
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: lint
+      glob: '**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,astro}'
+      run: pnpm exec eslint --fix {staged_files}
+      stage_fixed: true
+
+    - name: format
+      glob: '**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,astro,json,css,scss,html,md,mdx,yml,yaml}'
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
