@@ -62,3 +62,8 @@ a {
 button {
   cursor: pointer;
 }
+
+.container {
+  padding: 1rem;
+  max-width: 75rem;
+}

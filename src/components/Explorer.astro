@@ -1,0 +1,38 @@
+<aside class="explorer">
+  <div class="header">
+    <span class="label">Explorer</span>
+  </div>
+
+  <div class="content"></div>
+</aside>
+
+<style>
+  .explorer {
+    position: fixed;
+    inset: 0;
+
+    height: calc(100vh - 32px);
+    width: 18.75rem;
+    background-color: var(--color-canvas-inset);
+    border-right: 1px solid var(--border-color);
+    padding: 1rem;
+
+    @media (width < 800px) {
+      display: none;
+    }
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .label {
+    font-weight: 700;
+  }
+
+  .content {
+    margin-top: 1rem;
+  }
+</style>
