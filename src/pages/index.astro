@@ -1,19 +1,7 @@
 ---
-import { Font } from 'astro:assets'
-import '../styles/globals.css'
+import DefaultLayout from '../layouts/default.astro'
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <Font cssVariable="--font-geist-mono" preload />
-    <title>Astro</title>
-  </head>
-  <body>
-    <h1>Astro</h1>
-  </body>
-</html>
+<DefaultLayout>
+  <h1>Astro</h1>
+</DefaultLayout>

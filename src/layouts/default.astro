@@ -1,0 +1,71 @@
+---
+import { Font } from 'astro:assets'
+import '../styles/globals.css'
+
+interface Props {
+  title?: string
+  description?: string
+  keywords?: string[]
+  robots?: string
+}
+
+const defaultKeywords = [
+  'desenvolvedor front-end',
+  'React',
+  'Next.js',
+  'TypeScript',
+  'JavaScript',
+  'HTML',
+  'CSS',
+  'desenvolvimento web',
+  'programador',
+  'análise e desenvolvimento de sistemas'
+]
+
+const {
+  title = 'Clodoaldo Dantas | Desenvolvedor Front-End',
+  description = 'Desenvolvedor front-end com foco em tecnologias modernas e soluções com alto desempenho.',
+  keywords = defaultKeywords,
+  robots = 'index, follow'
+} = Astro.props
+
+const author = {
+  name: 'Clodoaldo Dantas',
+  url: 'https://clodoaldo.dev'
+}
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
+---
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(', ')} />
+    <meta name="author" content={author.name} />
+    <link rel="author" href={author.url} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <Font cssVariable="--font-geist-mono" preload />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
