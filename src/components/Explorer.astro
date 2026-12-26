@@ -1,5 +1,6 @@
 ---
 import Folder from './Folder.vue'
+import File from './File.astro'
 ---
 
 <aside class="explorer">
@@ -9,15 +10,16 @@ import Folder from './Folder.vue'
 
   <div class="content">
     <Folder client:load title="profile" defaultOpen>
-      <div>arquivos sobre mim</div>
+      <File>about.md</File>
     </Folder>
 
     <Folder client:load title="work">
-      <div>trabalhos</div>
+      <File>experiences.md</File>
     </Folder>
 
     <Folder client:load title="education">
-      <div>formação acadêmica</div>
+      <File>qualifications.md</File>
+      <File>courses.md</File>
     </Folder>
   </div>
 </aside>
