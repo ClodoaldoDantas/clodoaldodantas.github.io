@@ -1,22 +1,36 @@
-## Development
+# AGENTS.md
+
+Personal website built with Astro 7, Vue 3, and TypeScript.
+
+## Stack & Tooling
+
+- **Package manager:** `pnpm` (Node `>=22.23.4`)
+- **Framework:** Astro 7 + Vue 3 (`@astrojs/vue`)
+- **Styling:** Plain scoped CSS with native nesting and CSS variables in `src/styles/globals.css` (no Tailwind)
+- **Icons:** `@lucide/vue` in Vue components; import `.svg` files from `src/assets/` directly as Astro SVG components in `.astro` files
+- **Code quality:** ESLint, Prettier (`singleQuote`, no semicolons, no trailing commas), and Lefthook pre-commit hooks
+
+## Development & Verification
 
 When starting the dev server, use background mode:
 
-```
+```sh
 astro dev --background
 ```
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
-## Documentation
+Before finishing changes, verify with:
 
-Full documentation: https://docs.astro.build
+```sh
+pnpm run build
+pnpm run lint
+pnpm run format:check
+```
 
-Consult these guides before working on related tasks:
+## Conventions
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- Use `.astro` for static UI and `.vue` (`<script setup lang="ts">`) only for interactive islands.
+- Reuse theme tokens from `src/styles/globals.css`. Theme state is stored under `@clodoaldodev:theme` and applied via `data-theme` on `<html>` (`src/utils/theme.ts` and inline bootstrap script in `src/layouts/default.astro`).
+- Keep UI copy and metadata in `pt-BR`.
+- Official Astro docs: https://docs.astro.build
