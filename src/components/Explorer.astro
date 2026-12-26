@@ -1,9 +1,25 @@
+---
+import Folder from './Folder.vue'
+---
+
 <aside class="explorer">
   <div class="header">
     <span class="label">Explorer</span>
   </div>
 
-  <div class="content"></div>
+  <div class="content">
+    <Folder client:load title="profile" defaultOpen>
+      <div>arquivos sobre mim</div>
+    </Folder>
+
+    <Folder client:load title="work">
+      <div>trabalhos</div>
+    </Folder>
+
+    <Folder client:load title="education">
+      <div>formação acadêmica</div>
+    </Folder>
+  </div>
 </aside>
 
 <style>
