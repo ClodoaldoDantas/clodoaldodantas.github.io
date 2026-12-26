@@ -9,9 +9,9 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Geist Mono',
-      cssVariable: '--font-geist-mono',
-      weights: ['100 900'],
+      name: 'JetBrains Mono',
+      cssVariable: '--font-jetbrains-mono',
+      weights: ['100 800'],
       fallbacks: ['monospace']
     }
   ]
