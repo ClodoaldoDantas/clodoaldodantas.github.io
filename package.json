@@ -17,7 +17,9 @@
     "prepare": "lefthook install"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@astrojs/vue": "^7.1.7",
+    "astro": "^7.5.2",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -1,11 +1,11 @@
 ---
-import ThemeSwitcher from './ThemeSwitcher.astro'
+import ThemeSwitcher from './ThemeSwitcher.vue'
 ---
 
 <div class="status-bar">
   <div class="status-bar-container">
     <div class="status-bar-actions">
-      <ThemeSwitcher />
+      <ThemeSwitcher client:load />
     </div>
   </div>
 </div>
