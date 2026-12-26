@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Palette, Check } from '@lucide/vue'
 import { onMounted, ref } from 'vue'
 import {
   applyTheme,
@@ -33,26 +34,7 @@ onMounted(() => {
     aria-haspopup="menu"
     aria-controls="theme-popover"
   >
-    <svg
-      role="img"
-      aria-hidden="true"
-      xmlns="http://www.w3.org/2000/svg"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
-      <path d="M12 3l0 18"></path>
-      <path d="M12 9l4.65 -4.65"></path>
-      <path d="M12 14.3l7.37 -7.37"></path>
-      <path d="M12 19.6l8.85 -8.85"></path>
-    </svg>
+    <Palette :size="16" aria-hidden="true" />
     <span class="theme-trigger-label">Tema</span>
   </button>
 
@@ -74,22 +56,7 @@ onMounted(() => {
       :data-theme-option="option.value"
       @click="selectTheme(option.value)"
     >
-      <svg
-        role="img"
-        aria-hidden="true"
-        xmlns="http://www.w3.org/2000/svg"
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="theme-option-check"
-      >
-        <path d="M20 6 9 17l-5-5"></path>
-      </svg>
+      <Check class="theme-option-check" :size="16" aria-hidden="true" />
       <span>{{ option.label }}</span>
     </button>
   </div>
