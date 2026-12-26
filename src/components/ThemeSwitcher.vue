@@ -1,21 +1,26 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import {
+  applyTheme,
+  getStoredThemePreference,
+  setStoredThemePreference,
+  themeOptions,
+  type ThemePreference
+} from '../utils/theme'
 
-const themeOptions = [
-  { value: 'system', label: 'Padrão' },
-  { value: 'light', label: 'Claro' },
-  { value: 'dark', label: 'Escuro' }
-] as const
-
-type ThemeOption = (typeof themeOptions)[number]['value']
-
-const selectedTheme = ref<ThemeOption>('system')
+const selectedTheme = ref<ThemePreference>('system')
 const popoverRef = ref<HTMLDivElement | null>(null)
 
-function selectTheme(value: ThemeOption) {
+function selectTheme(value: ThemePreference) {
   selectedTheme.value = value
+  setStoredThemePreference(value)
+  applyTheme(value)
   popoverRef.value?.hidePopover()
 }
+
+onMounted(() => {
+  selectedTheme.value = getStoredThemePreference()
+})
 </script>
 
 <template>

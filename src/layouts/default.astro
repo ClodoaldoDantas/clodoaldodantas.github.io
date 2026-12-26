@@ -67,6 +67,32 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
     <meta name="twitter:description" content={description} />
 
     <Font cssVariable="--font-geist-mono" preload />
+
+    <script is:inline>
+      ;(() => {
+        const storageKey = '@clodoaldodev:theme'
+        const validThemes = ['system', 'light', 'dark']
+        let preference = 'system'
+
+        try {
+          const stored = window.localStorage.getItem(storageKey)
+          if (stored && validThemes.includes(stored)) {
+            preference = stored
+          }
+        } catch {
+          // Ignore storage access errors in restricted environments
+        }
+
+        const resolved =
+          preference === 'system'
+            ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : preference
+
+        document.documentElement.dataset.theme = resolved
+      })()
+    </script>
   </head>
   <body>
     <main>

@@ -6,6 +6,7 @@
 }
 
 :root {
+  color-scheme: light;
   --mobile-status-bar-height: calc(3.5rem + env(safe-area-inset-bottom, 0px));
   --color-canvas-default: #ffffff;
   --color-canvas-inset: #f6f8fa;
@@ -30,6 +31,7 @@
 }
 
 [data-theme='dark'] {
+  color-scheme: dark;
   --color-canvas-default: #24292e;
   --color-canvas-inset: #1f2428;
   --border-color: #1b1f23;
