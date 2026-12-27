@@ -44,6 +44,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
@@ -67,32 +68,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
     <meta name="twitter:description" content={description} />
 
     <Font cssVariable="--font-jetbrains-mono" preload />
-
-    <script is:inline>
-      ;(() => {
-        const storageKey = '@clodoaldodev:theme'
-        const validThemes = ['system', 'light', 'dark']
-        let preference = 'system'
-
-        try {
-          const stored = window.localStorage.getItem(storageKey)
-          if (stored && validThemes.includes(stored)) {
-            preference = stored
-          }
-        } catch {
-          // Ignore storage access errors in restricted environments
-        }
-
-        const resolved =
-          preference === 'system'
-            ? window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light'
-            : preference
-
-        document.documentElement.dataset.theme = resolved
-      })()
-    </script>
   </head>
   <body>
     <main>

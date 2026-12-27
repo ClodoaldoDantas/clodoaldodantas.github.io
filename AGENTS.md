@@ -31,6 +31,6 @@ pnpm run format:check
 ## Conventions
 
 - Use `.astro` for static UI and `.vue` (`<script setup lang="ts">`) only for interactive islands.
-- Reuse theme tokens from `src/styles/globals.css`. Theme state is stored under `@clodoaldodev:theme` and applied via `data-theme` on `<html>` (`src/utils/theme.ts` and inline bootstrap script in `src/layouts/default.astro`).
+- Reuse theme tokens from `src/styles/globals.css`. Theming is CSS-only via `color-scheme: light dark` (also declared via `<meta name="color-scheme" content="light dark" />` in `src/layouts/default.astro`) and `light-dark()` tokens that follow the user's `prefers-color-scheme` preference.
 - Keep UI copy and metadata in `pt-BR`.
 - Official Astro docs: https://docs.astro.build
