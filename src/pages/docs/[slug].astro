@@ -2,6 +2,7 @@
 import { Code } from 'astro:components'
 import { getCollection, type CollectionEntry } from 'astro:content'
 import DefaultLayout from '../../layouts/default.astro'
+import CurrentFile from '../../components/CurrentFile.astro'
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs')
@@ -25,6 +26,8 @@ const code = (entry.body ?? '').trim()
   description={entry.data.description}
   keywords={entry.data.keywords}
 >
+  <CurrentFile filename={entry.id} extension="md" />
+
   <div class="container doc-code">
     <Code
       code={code}
