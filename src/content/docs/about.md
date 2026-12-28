@@ -6,7 +6,7 @@ description: Desenvolvedor front-end em Fortaleza - CE com foco em tecnologias m
 
 ## Sobre
 
-- Desenvolvedor front-end 👨‍💻
-- Moro em Fortaleza - CE 📍
-- Amante de Jogos 🎮
-- Fã de The Big Bang Theory ⚛️
+- 👨‍💻 Desenvolvedor front-end
+- 📍 Moro em Fortaleza - CE
+- 🎮 Jogos Favoritos no momento: Stardew Valley e Zelda Breath of the Wild
+- 🎬 Série favorita: How I Met Your Mother
