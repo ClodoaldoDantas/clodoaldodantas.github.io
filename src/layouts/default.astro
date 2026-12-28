@@ -11,6 +11,8 @@ interface Props {
   description?: string
   keywords?: string[]
   robots?: string
+  ogImage?: string
+  ogImageAlt?: string
 }
 
 const defaultKeywords = [
@@ -30,7 +32,9 @@ const {
   title = 'Clodoaldo Dantas | Desenvolvedor Front-End',
   description = 'Desenvolvedor front-end com foco em tecnologias modernas e soluções com alto desempenho.',
   keywords = defaultKeywords,
-  robots = 'index, follow'
+  robots = 'index, follow',
+  ogImage = '/og-image.png',
+  ogImageAlt = 'Clodoaldo Dantas — Desenvolvedor Front-End'
 } = Astro.props
 
 const author = {
@@ -39,6 +43,7 @@ const author = {
 }
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
+const ogImageUrl = new URL(ogImage, Astro.site)
 ---
 
 <html lang="pt-BR" transition:animate="none">
@@ -62,10 +67,17 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <Font cssVariable="--font-jetbrains-mono" preload />
     <ClientRouter />
