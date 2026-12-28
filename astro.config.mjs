@@ -3,7 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config'
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://clodoaldo.dev',
+  site: 'https://clodoaldodantas.github.io',
   fonts: [
     {
       provider: fontProviders.google(),
