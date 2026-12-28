@@ -1,4 +1,4 @@
-# clodoaldo.dev
+# Clodoaldo Dantas
 
 Site pessoal desenvolvido com **Astro 7** e **TypeScript**. A interface é inspirada em um editor de código, onde o conteúdo em Markdown é organizado em um explorador lateral e exibido com realce de sintaxe.
 
