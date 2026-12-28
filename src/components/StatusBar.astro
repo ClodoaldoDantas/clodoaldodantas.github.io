@@ -1,6 +1,36 @@
+---
+import { FolderGit2, Mail, BriefcaseBusiness } from '@lucide/astro'
+
+const links = [
+  {
+    label: 'Github',
+    href: 'https://github.com/clodoaldodantas',
+    icon: FolderGit2
+  },
+  {
+    label: 'Linkedin',
+    href: 'https://www.linkedin.com/in/clodoaldodantas',
+    icon: BriefcaseBusiness
+  },
+  { label: 'E-mail', href: 'mailto:clodoaldodantas8@gmail.com', icon: Mail }
+]
+---
+
 <div class="status-bar">
   <div class="status-bar-container">
-    <div class="status-bar-actions"></div>
+    <div class="status-bar-actions">
+      {links.map(({ icon: Icon, ...props }) => (
+        <a
+          href={props.href}
+          class="status-bar-trigger"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon size={18} />
+          <span>{props.label}</span>
+        </a>
+      ))}
+    </div>
   </div>
 </div>
 
@@ -39,6 +69,34 @@
 
     @media (width < 800px) {
       width: 100%;
+    }
+  }
+
+  .status-bar-trigger {
+    appearance: none;
+    border: 0;
+
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1rem;
+    cursor: pointer;
+
+    background-color: transparent;
+    color: var(--text-color);
+    font-size: 0.875rem;
+    text-decoration: none;
+
+    &:hover {
+      background-color: var(--item-hover-bg);
+    }
+
+    @media (width < 800px) {
+      min-height: 44px;
+      flex: 1;
+      justify-content: center;
+      padding: 0 0.75rem;
     }
   }
 </style>
