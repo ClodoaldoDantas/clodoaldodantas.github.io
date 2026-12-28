@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import { DOC_FOLDERS, normalizePath } from '../lib/docs'
-import Folder from './Folder.vue'
+import Folder from './Folder.astro'
 import File from './File.astro'
 
 const docs = await getCollection('docs')
@@ -31,7 +31,7 @@ const folders = DOC_FOLDERS.map((folder) => {
 
   <div class="content">
     {folders.map((folder) => (
-      <Folder client:load title={folder.id} defaultOpen={folder.isOpen}>
+      <Folder title={folder.id} defaultOpen={folder.isOpen}>
         {folder.items.map((entry) => (
           <File
             href={`/docs/${entry.id}`}

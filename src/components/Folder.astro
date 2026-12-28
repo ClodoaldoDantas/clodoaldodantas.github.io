@@ -1,0 +1,75 @@
+---
+import {
+  ChevronDown,
+  ChevronRight,
+  Folder as FolderIcon,
+  FolderOpen
+} from '@lucide/astro'
+
+interface Props {
+  title: string
+  defaultOpen?: boolean
+}
+
+const { title, defaultOpen = false } = Astro.props
+---
+
+<details class="folder" open={defaultOpen}>
+  <summary class="summary">
+    <ChevronDown class="icon icon-open" size={20} aria-hidden="true" />
+    <ChevronRight class="icon icon-closed" size={20} aria-hidden="true" />
+
+    <FolderOpen class="icon icon-open" size={20} aria-hidden="true" />
+    <FolderIcon class="icon icon-closed" size={20} aria-hidden="true" />
+
+    {title}
+  </summary>
+
+  <slot />
+</details>
+
+<style>
+  .folder {
+    & > .summary > .icon-open {
+      display: none;
+    }
+
+    &[open] > .summary {
+      & > .icon-open {
+        display: block;
+      }
+
+      & > .icon-closed {
+        display: none;
+      }
+    }
+  }
+
+  .summary {
+    border: 0;
+    background: transparent;
+    list-style: none;
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+
+    padding: 0.25rem;
+    color: var(--text-color);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background-color: var(--item-hover-bg);
+      border-radius: 0.375rem;
+    }
+  }
+
+  .icon {
+    flex-shrink: 0;
+  }
+</style>
