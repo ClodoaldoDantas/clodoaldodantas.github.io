@@ -1,28 +1,76 @@
 ---
+import { getCollection } from 'astro:content'
+import { DOC_FOLDERS, normalizePath } from '../lib/docs'
 import Folder from './Folder.vue'
 import File from './File.astro'
+
+const docs = await getCollection('docs')
+const currentPath = normalizePath(Astro.url.pathname)
+
+const folders = DOC_FOLDERS.map((folder) => {
+  const items = docs
+    .filter((entry) => entry.data.folder === folder.id)
+    .sort((a, b) => a.id.localeCompare(b.id))
+
+  const isOpen =
+    folder.defaultOpen ||
+    items.some((entry) => `/docs/${entry.id}` === currentPath)
+
+  return {
+    id: folder.id,
+    isOpen,
+    items
+  }
+})
 ---
 
-<aside class="explorer">
+<aside class="explorer" transition:persist="explorer">
   <div class="header">
     <span class="label">Explorer</span>
   </div>
 
   <div class="content">
-    <Folder client:load title="profile" defaultOpen>
-      <File>about.md</File>
-    </Folder>
-
-    <Folder client:load title="work">
-      <File>experiences.md</File>
-    </Folder>
-
-    <Folder client:load title="education">
-      <File>qualifications.md</File>
-      <File>courses.md</File>
-    </Folder>
+    {folders.map((folder) => (
+      <Folder client:load title={folder.id} defaultOpen={folder.isOpen}>
+        {folder.items.map((entry) => (
+          <File
+            href={`/docs/${entry.id}`}
+            active={`/docs/${entry.id}` === currentPath}
+          >
+            {`${entry.id}.md`}
+          </File>
+        ))}
+      </Folder>
+    ))}
   </div>
 </aside>
+
+<script>
+  import { normalizePath } from '../lib/docs'
+
+  function syncExplorerState() {
+    const currentPath = normalizePath(window.location.pathname)
+    const links =
+      document.querySelectorAll<HTMLAnchorElement>('[data-doc-link]')
+
+    for (const link of links) {
+      const href = link.getAttribute('href')
+      const isActive = href !== null && normalizePath(href) === currentPath
+
+      if (isActive) {
+        link.setAttribute('aria-current', 'page')
+        const details = link.closest('details')
+        if (details && !details.open) {
+          details.open = true
+        }
+      } else {
+        link.removeAttribute('aria-current')
+      }
+    }
+  }
+
+  document.addEventListener('astro:page-load', syncExplorerState)
+</script>
 
 <style>
   .explorer {

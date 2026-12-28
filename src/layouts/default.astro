@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets'
+import { ClientRouter } from 'astro:transitions'
 import Explorer from '../components/Explorer.astro'
 import Content from '../components/Content.astro'
 import StatusBar from '../components/StatusBar.astro'
@@ -40,7 +41,7 @@ const author = {
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
 ---
 
-<html lang="pt-BR">
+<html lang="pt-BR" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -68,6 +69,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
     <meta name="twitter:description" content={description} />
 
     <Font cssVariable="--font-jetbrains-mono" preload />
+    <ClientRouter />
   </head>
   <body>
     <main>

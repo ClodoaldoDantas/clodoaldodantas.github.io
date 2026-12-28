@@ -1,11 +1,23 @@
 ---
 import MarkdownIcon from '../assets/markdown-icon.svg'
+
+interface Props {
+  href: string
+  active?: boolean
+}
+
+const { href, active = false } = Astro.props
 ---
 
-<div class="file">
+<a
+  href={href}
+  class="file"
+  data-doc-link
+  aria-current={active ? 'page' : undefined}
+>
   <MarkdownIcon class="icon" width={20} height={20} aria-hidden="true" />
   <slot />
-</div>
+</a>
 
 <style>
   .file {
@@ -20,6 +32,11 @@ import MarkdownIcon from '../assets/markdown-icon.svg'
 
     &:hover {
       background-color: var(--item-hover-bg);
+    }
+
+    &[aria-current='page'] {
+      background-color: var(--item-hover-bg);
+      font-weight: 600;
     }
   }
 
